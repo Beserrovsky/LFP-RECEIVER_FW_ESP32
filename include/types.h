@@ -8,19 +8,22 @@ enum PacketType : uint8_t {
 };
 
 typedef struct __attribute__((packed)) SurveyPacket {
+  // Transport header
   uint8_t  packetType;
   uint8_t  device_id;
   uint32_t counter;
   uint32_t timestamp_ms;
-  int      innovation;
-  int      satisfactionIndex;
-  int      nps;
-  char     fishType[16];
-  char     fishColour[16];
-  char     name[12];
+  // Respondent identity (from NFC tag)
+  char     name[16];
+  char     identifier[16];
+  // Survey answers
+  uint8_t  innovation;       // Q1: 1–5
+  uint8_t  satisfaction;     // Q2: 1 = Yes, 0 = No
+  uint8_t  nps;              // Q3: 0–10
+  char     bestEmployee[12]; // Q4: "Junior" | "Vitoria" | "Sergio"
 } SurveyPacket;
 
-static_assert(sizeof(SurveyPacket) == 66, "SurveyPacket layout must match sender");
+static_assert(sizeof(SurveyPacket) == 57, "SurveyPacket layout must match sender");
 
 typedef struct __attribute__((packed)) DialQuestionSetPacket {
   uint8_t  packetType;
@@ -33,8 +36,6 @@ typedef struct __attribute__((packed)) DialQuestionSetPacket {
   int16_t  qMin[3];
   int16_t  qMax[3];
   uint8_t  qOptionCount[3];
-  char     fishOptions[5][16];
-  char     colourOptions[6][16];
   uint32_t sentAtMs;
 } DialQuestionSetPacket;
 

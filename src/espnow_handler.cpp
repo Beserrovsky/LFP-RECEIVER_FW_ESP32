@@ -75,12 +75,6 @@ static void fillQuestionSetPacket(DialQuestionSetPacket& packet) {
     packet.qMax[i]         = qMax[i];
     packet.qOptionCount[i] = qOptionCount[i];
   }
-  for (int i = 0; i < FISH_OPTION_COUNT; i++) {
-    copyString(packet.fishOptions[i], sizeof(packet.fishOptions[i]), fishOptions[i]);
-  }
-  for (int i = 0; i < COLOUR_OPTION_COUNT; i++) {
-    copyString(packet.colourOptions[i], sizeof(packet.colourOptions[i]), colourOptions[i]);
-  }
 }
 
 static bool sendQuestionSetToMac(const uint8_t* mac) {
@@ -123,8 +117,9 @@ static bool isValidSubmission(const SurveyPacket& packet) {
   return packet.device_id > 0 &&
          packet.counter > 0 &&
          packet.innovation >= 1 && packet.innovation <= 5 &&
-         packet.satisfactionIndex >= 0 && packet.satisfactionIndex <= 4 &&
-         packet.nps >= 0 && packet.nps <= 10;
+         (packet.satisfaction == 0 || packet.satisfaction == 1) &&
+         packet.nps <= 10 &&
+         packet.bestEmployee[0] != '\0';
 }
 
 static void handleEspNowData(const uint8_t* mac, const uint8_t* incomingData, int len) {
@@ -164,12 +159,12 @@ static void handleEspNowData(const uint8_t* mac, const uint8_t* incomingData, in
     packet.device_id,
     packet.counter,
     packet.timestamp_ms,
+    boundedString(packet.name,         sizeof(packet.name)),
+    boundedString(packet.identifier,   sizeof(packet.identifier)),
     packet.innovation,
-    satisfactionFromIndex(packet.satisfactionIndex),
+    packet.satisfaction,
     packet.nps,
-    boundedString(packet.fishType,   sizeof(packet.fishType)),
-    boundedString(packet.fishColour, sizeof(packet.fishColour)),
-    boundedString(packet.name,       sizeof(packet.name))
+    boundedString(packet.bestEmployee, sizeof(packet.bestEmployee))
   );
 }
 

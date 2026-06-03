@@ -46,8 +46,6 @@ static void storeQuestionSet(const String& line) {
   parseCoreQuestion(line, "q1", 0);
   parseCoreQuestion(line, "q2", 1);
   parseCoreQuestion(line, "q3", 2);
-  extractOptionsForQuestion(line, "fishVariant", fishOptions,   FISH_OPTION_COUNT);
-  extractOptionsForQuestion(line, "fishColour",  colourOptions, COLOUR_OPTION_COUNT);
 
   printStatus("question_set_stored");
 }

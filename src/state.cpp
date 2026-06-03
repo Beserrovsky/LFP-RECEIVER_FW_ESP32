@@ -15,7 +15,4 @@ int    qMin[3]         = {1, 1, 0};
 int    qMax[3]         = {5, 5, 10};
 int    qOptionCount[3] = {5, 5, 11};
 
-String fishOptions[5]   = {"Tetra", "Betta", "Gourami", "Shark", "Crab"};
-String colourOptions[6] = {"Red", "Blue", "Green", "Yellow", "Purple", "White"};
-
 unsigned long lastEmitMs = 0;
